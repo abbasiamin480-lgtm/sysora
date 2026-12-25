@@ -35,9 +35,6 @@ jobs:
       - name: Build Debug APK
         run: ./gradlew assembleDebug --stacktrace
 
-      - name: Run Android Lint
-        run: ./gradlew lintDebug --stacktrace
-
       - name: Prepare Debug APK artifact
         run: |
           mkdir -p dist
@@ -70,6 +67,9 @@ jobs:
           path: dist/*.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Run Android Lint
+        run: ./gradlew lintDebug --stacktrace
 
       - name: Upload build reports on failure
         if: failure()

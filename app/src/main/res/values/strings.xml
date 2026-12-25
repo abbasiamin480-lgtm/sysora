@@ -99,7 +99,7 @@
     <string name="analytics_capacity_auto">Auto</string>
     <string name="analytics_daily_cycles">Cycles / Day</string>
     <string name="analytics_avg_temp">Avg Charge Temp</string>
-    <string name="analytics_high_soc_share">≥85% Charges</string>
+    <string name="analytics_high_soc_share" formatted="false">≥85% Charges</string>
     <string name="analytics_trend_title">30-Day Wear &amp; Temp Trend</string>
     <string name="analytics_high_temp_count">%1$d ≥40°C</string>
     <string name="analytics_trend_empty">Collect at least 2 days of charge sessions to plot your wear &amp; thermal trend.</string>
@@ -107,12 +107,12 @@
     <string name="analytics_legend_cycles">Daily Cycles</string>
     <string name="analytics_lifespan_title">Lifespan Estimator</string>
     <string name="analytics_estimate_pill">ESTIMATE</string>
-    <string name="analytics_lifespan_needs_data">Complete at least one +20% charge session to estimate remaining lifespan to 80% health.</string>
-    <string name="analytics_below_80_message">Estimated capacity is at or below 80% of factory design. Keep charging cool and avoid deep 0% drains to slow further wear.</string>
-    <string name="analytics_current_habits">Current Habits (to 80%)</string>
+    <string name="analytics_lifespan_needs_data" formatted="false">Complete at least one +20% charge session to estimate remaining lifespan to 80% health.</string>
+    <string name="analytics_below_80_message" formatted="false">Estimated capacity is at or below 80% of factory design. Keep charging cool and avoid deep 0% drains to slow further wear.</string>
+    <string name="analytics_current_habits" formatted="false">Current Habits (to 80%)</string>
     <string name="analytics_months_value">~%1$d mo</string>
     <string name="analytics_monthly_wear">~%1$s%%/mo est. wear</string>
-    <string name="analytics_what_if_title">If &lt;80% &amp; Cooler</string>
+    <string name="analytics_what_if_title" formatted="false">If &lt;80% &amp; Cooler</string>
     <string name="analytics_bonus_months">+%1$d mo longer</string>
     <string name="analytics_already_optimal">Already optimal</string>
     <string name="analytics_disclaimer">Statistical estimate derived from observed charge deltas, temperature, and cycle frequency. Not a hardware guarantee.</string>
@@ -124,10 +124,10 @@
 
     <!-- Recommendations & Smart Alerts -->
     <string name="analytics_recommendations_title">Personalized Recommendations</string>
-    <string name="rec_action_enable_80">Enable 80% Alarm</string>
+    <string name="rec_action_enable_80" formatted="false">Enable 80% Alarm</string>
     <string name="rec_high_temp_title">Elevated Charging Temperature</string>
     <string name="rec_high_temp_desc">Average charging peak is %1$s. Removing thick cases during fast charging and avoiding warm surfaces helps slow thermal degradation.</string>
-    <string name="rec_full_charges_title">Frequent 90%+ Full Charges</string>
+    <string name="rec_full_charges_title" formatted="false">Frequent 90%+ Full Charges</string>
     <string name="rec_full_charges_desc">%1$s%% of recent charges reached 90%%+. Enabling the 80%% Charge Limit Alarm reduces high-voltage cathode stress.</string>
     <string name="rec_idle_drain_title">High Screen-Off Idle Drain</string>
     <string name="rec_idle_drain_desc">Screen-off drain averages %1$s%%/hr. Audit background wake locks, Always-On Display, or weak cellular signal.</string>
@@ -136,7 +136,7 @@
     <string name="rec_calibration_title">Calibration In Progress</string>
     <string name="rec_calibration_desc">Complete %1$d more +20%% charge sessions to refine your real capacity &amp; lifespan estimates.</string>
     <string name="rec_optimal_title">Healthy Battery Habits</string>
-    <string name="rec_optimal_desc">Your recent charging temperatures and idle drain look balanced. Keep avoiding deep 0% discharges and excessive heat.</string>
+    <string name="rec_optimal_desc" formatted="false">Your recent charging temperatures and idle drain look balanced. Keep avoiding deep 0% discharges and excessive heat.</string>
 
     <string name="channel_charge_limit_name">Charge Limit Alarms</string>
     <string name="channel_charge_limit_desc">Notifies when battery reaches your target charge level</string>
