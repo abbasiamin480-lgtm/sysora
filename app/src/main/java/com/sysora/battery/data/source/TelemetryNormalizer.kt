@@ -111,11 +111,12 @@ object TelemetryNormalizer {
         else -> BatteryChargeStatus.UNKNOWN
     }
 
-    fun mapPlugged(pluggedInt: Int): PluggedSource = when (pluggedInt) {
-        BatteryManager.BATTERY_PLUGGED_AC -> PluggedSource.AC
-        BatteryManager.BATTERY_PLUGGED_USB -> PluggedSource.USB
-        BatteryManager.BATTERY_PLUGGED_WIRELESS -> PluggedSource.WIRELESS
-        BatteryManager.BATTERY_PLUGGED_DOCK -> PluggedSource.DOCK
+    fun mapPlugged(pluggedInt: Int): PluggedSource = when {
+        pluggedInt == BatteryManager.BATTERY_PLUGGED_AC -> PluggedSource.AC
+        pluggedInt == BatteryManager.BATTERY_PLUGGED_USB -> PluggedSource.USB
+        pluggedInt == BatteryManager.BATTERY_PLUGGED_WIRELESS -> PluggedSource.WIRELESS
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            pluggedInt == BatteryManager.BATTERY_PLUGGED_DOCK -> PluggedSource.DOCK
         else -> PluggedSource.BATTERY
     }
 
