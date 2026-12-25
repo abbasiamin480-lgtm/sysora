@@ -2,7 +2,6 @@ package com.sysora.battery.ui.dashboard
 
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
-import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.sysora.battery.data.model.BatteryTelemetry
