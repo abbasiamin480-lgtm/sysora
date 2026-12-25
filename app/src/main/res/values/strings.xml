@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sysora</string>
+    <string name="app_tagline">Battery Health &amp; Telemetry</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_history">History</string>
+    <string name="nav_analytics">Analytics</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Sysora Telemetry</string>
+    <string name="badge_demo_mode">DEMO MODE</string>
+    <string name="badge_live_sensor">LIVE SENSOR</string>
+    <string name="badge_emulator_detected">Emulator Detected</string>
+    <string name="label_power_wattage">Power</string>
+    <string name="label_charge_counter">Charge Counter</string>
+    <string name="label_plugged_source">Source</string>
+    <string name="label_charger_speed">Charge Speed</string>
+
+    <!-- Telemetry Cards -->
+    <string name="metric_temperature">Temperature</string>
+    <string name="metric_voltage">Voltage</string>
+    <string name="metric_current">Current</string>
+    <string name="metric_health">Health</string>
+    <string name="metric_technology">Technology</string>
+    <string name="metric_cycle_count">Cycle Count</string>
+    <string name="value_unavailable">N/A</string>
+    <string name="hint_cycles_android14">Requires Android 14+ / OEM support</string>
+    <string name="hint_current_charging">Charging flow</string>
+    <string name="hint_current_discharging">System draw</string>
+
+    <!-- Battery Status -->
+    <string name="status_charging">Charging</string>
+    <string name="status_discharging">Discharging</string>
+    <string name="status_full">Full</string>
+    <string name="status_not_charging">Not Charging</string>
+    <string name="status_unknown">Unknown</string>
+
+    <!-- Plugged Sources -->
+    <string name="source_ac">AC Adapter</string>
+    <string name="source_usb">USB</string>
+    <string name="source_wireless">Wireless</string>
+    <string name="source_dock">Dock</string>
+    <string name="source_battery">On Battery</string>
+
+    <!-- Charger Speed -->
+    <string name="speed_slow">Slow</string>
+    <string name="speed_standard">Standard</string>
+    <string name="speed_fast">Fast</string>
+    <string name="speed_super_fast">Super Fast</string>
+    <string name="speed_idle">Idle</string>
+
+    <!-- Health States -->
+    <string name="health_good">Good</string>
+    <string name="health_overheat">Overheat</string>
+    <string name="health_dead">Dead</string>
+    <string name="health_over_voltage">Over Voltage</string>
+    <string name="health_unspecified_failure">Failure</string>
+    <string name="health_cold">Cold</string>
+    <string name="health_unknown">Unknown</string>
+
+    <!-- History & Analytics -->
+    <string name="history_title">Charge History</string>
+    <string name="history_subtitle">Phase 2 • Session &amp; Thermal Logger</string>
+    <string name="history_description">Room database schema is initialized and ready. Charge sessions, thermal spikes, and discharge curves will appear here in Phase 2.</string>
+    <string name="history_db_ready">Local Room DB Ready</string>
+    <string name="history_retention_30d">30-day event-driven session log</string>
+    <string name="history_screen_on_drain">Screen-On Drain</string>
+    <string name="history_screen_off_drain">Screen-Off Drain</string>
+    <string name="history_tracked_duration">%1$s tracked</string>
+    <string name="history_filter_all">All</string>
+    <string name="history_filter_charging">Charging</string>
+    <string name="history_filter_discharging">Discharging</string>
+    <string name="history_active_badge">ACTIVE</string>
+    <string name="history_discharge_title">Battery Discharge</string>
+    <string name="history_metric_duration">Duration</string>
+    <string name="history_metric_mah_added">Added</string>
+    <string name="history_metric_avg_watts">Avg Power</string>
+    <string name="history_metric_peak_temp">Peak Temp</string>
+    <string name="history_metric_sot_rate">Screen-On</string>
+    <string name="history_metric_idle_rate">Screen-Off</string>
+    <string name="history_empty_title">No Sessions Recorded Yet</string>
+    <string name="history_empty_description">Sysora automatically logs charge &amp; discharge sessions when you plug or unplug your charger with zero background drain.</string>
+    <string name="history_load_sample">Load Sample History</string>
+    <string name="history_clear">Clear History</string>
+
+    <string name="analytics_title">Health Analytics</string>
+    <string name="analytics_subtitle">Phase 3 • Lifespan Predictor</string>
+    <string name="analytics_description">Estimated real capacity (mAh), wear percentage, and remaining battery lifespan projections calculated from collected charge cycles.</string>
+    <string name="analytics_engine_ready">Telemetry Pipeline Active</string>
+    <string name="analytics_estimate_badge">Probabilistic capacity &amp; wear estimates</string>
+    <string name="analytics_estimated_health">Estimated Health</string>
+    <string name="analytics_calibrating_short">Calibrating</string>
+    <string name="analytics_est_vs_design">Estimated / Design Capacity</string>
+    <string name="analytics_dual_cell_badge">Dual-Cell 2x</string>
+    <string name="analytics_capacity_manual">Manual</string>
+    <string name="analytics_capacity_auto">Auto</string>
+    <string name="analytics_daily_cycles">Cycles / Day</string>
+    <string name="analytics_avg_temp">Avg Charge Temp</string>
+    <string name="analytics_high_soc_share">≥85% Charges</string>
+    <string name="analytics_trend_title">30-Day Wear &amp; Temp Trend</string>
+    <string name="analytics_high_temp_count">%1$d ≥40°C</string>
+    <string name="analytics_trend_empty">Collect at least 2 days of charge sessions to plot your wear &amp; thermal trend.</string>
+    <string name="analytics_legend_temp">Peak Temp</string>
+    <string name="analytics_legend_cycles">Daily Cycles</string>
+    <string name="analytics_lifespan_title">Lifespan Estimator</string>
+    <string name="analytics_estimate_pill">ESTIMATE</string>
+    <string name="analytics_lifespan_needs_data">Complete at least one +20% charge session to estimate remaining lifespan to 80% health.</string>
+    <string name="analytics_below_80_message">Estimated capacity is at or below 80% of factory design. Keep charging cool and avoid deep 0% drains to slow further wear.</string>
+    <string name="analytics_current_habits">Current Habits (to 80%)</string>
+    <string name="analytics_months_value">~%1$d mo</string>
+    <string name="analytics_monthly_wear">~%1$s%%/mo est. wear</string>
+    <string name="analytics_what_if_title">If &lt;80% &amp; Cooler</string>
+    <string name="analytics_bonus_months">+%1$d mo longer</string>
+    <string name="analytics_already_optimal">Already optimal</string>
+    <string name="analytics_disclaimer">Statistical estimate derived from observed charge deltas, temperature, and cycle frequency. Not a hardware guarantee.</string>
+    <string name="confidence_uncalibrated">Calibrating: %1$d/%2$d sessions — Needs +20%% charge</string>
+    <string name="confidence_low">Calibrating: %1$d/%2$d sessions — Low Confidence</string>
+    <string name="confidence_medium">Calibrating: %1$d/%2$d sessions — Moderate Confidence</string>
+    <string name="confidence_good">Calibrated: %1$d sessions — Good Confidence</string>
+    <string name="confidence_high">30-Day Profile Complete — High Confidence</string>
+
+    <!-- Recommendations & Smart Alerts -->
+    <string name="analytics_recommendations_title">Personalized Recommendations</string>
+    <string name="rec_action_enable_80">Enable 80% Alarm</string>
+    <string name="rec_high_temp_title">Elevated Charging Temperature</string>
+    <string name="rec_high_temp_desc">Average charging peak is %1$s. Removing thick cases during fast charging and avoiding warm surfaces helps slow thermal degradation.</string>
+    <string name="rec_full_charges_title">Frequent 90%+ Full Charges</string>
+    <string name="rec_full_charges_desc">%1$s%% of recent charges reached 90%%+. Enabling the 80%% Charge Limit Alarm reduces high-voltage cathode stress.</string>
+    <string name="rec_idle_drain_title">High Screen-Off Idle Drain</string>
+    <string name="rec_idle_drain_desc">Screen-off drain averages %1$s%%/hr. Audit background wake locks, Always-On Display, or weak cellular signal.</string>
+    <string name="rec_sot_drain_title">Heavy Screen-On Draw</string>
+    <string name="rec_sot_drain_desc">Screen-on drain averages %1$s%%/hr. Lowering peak brightness or refresh rate can extend daily battery endurance.</string>
+    <string name="rec_calibration_title">Calibration In Progress</string>
+    <string name="rec_calibration_desc">Complete %1$d more +20%% charge sessions to refine your real capacity &amp; lifespan estimates.</string>
+    <string name="rec_optimal_title">Healthy Battery Habits</string>
+    <string name="rec_optimal_desc">Your recent charging temperatures and idle drain look balanced. Keep avoiding deep 0% discharges and excessive heat.</string>
+
+    <string name="channel_charge_limit_name">Charge Limit Alarms</string>
+    <string name="channel_charge_limit_desc">Notifies when battery reaches your target charge level</string>
+    <string name="channel_high_temp_name">High Temperature Warnings</string>
+    <string name="channel_high_temp_desc">Warns when battery temperature exceeds your threshold</string>
+    <string name="notif_charge_limit_title">Charge Limit Reached (%1$d%%)</string>
+    <string name="notif_charge_limit_body">Battery reached your %1$d%% target. Unplugging now helps preserve long-term battery health.</string>
+    <string name="notif_high_temp_title">High Battery Temperature (%1$s)</string>
+    <string name="notif_high_temp_body">Battery is running warm. Consider removing thick cases or pausing fast charging.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_alerts">Smart Alerts</string>
+    <string name="settings_notif_permission_needed">Notification permission is required for battery alerts</string>
+    <string name="action_grant">Grant</string>
+    <string name="settings_charge_limit_title">Charge Limit Alarm</string>
+    <string name="settings_charge_limit_subtitle">Alert when charging reaches target percentage</string>
+    <string name="settings_high_temp_title">High-Temperature Alert</string>
+    <string name="settings_high_temp_subtitle">Warn when battery temperature exceeds threshold</string>
+    <string name="settings_section_data">Data Management</string>
+    <string name="settings_export_json">Export JSON</string>
+    <string name="settings_reset_data">Reset Data</string>
+    <string name="settings_reset_dialog_title">Reset History &amp; Calibration?</string>
+    <string name="settings_reset_dialog_desc">This permanently clears all stored charge sessions, discharge sessions, and 30-day summaries.</string>
+    <string name="action_reset">Reset</string>
+    <string name="settings_section_hardware">Battery Hardware &amp; Calibration</string>
+    <string name="settings_design_capacity_title">Factory Design Capacity</string>
+    <string name="settings_capacity_source_manual">User Verified</string>
+    <string name="settings_capacity_source_powerprofile">System PowerProfile</string>
+    <string name="settings_capacity_source_default">Default Estimate</string>
+    <string name="settings_design_capacity_dialog_desc">Enter your phone\u2019s rated factory battery capacity in mAh (800–20,000) for accurate health percentage.</string>
+    <string name="settings_design_capacity_label">Capacity (mAh)</string>
+    <string name="settings_detected_capacity_hint">System detected: %1$d mAh</string>
+    <string name="settings_dual_cell_title">Dual-Cell Battery (2x)</string>
+    <string name="settings_dual_cell_subtitle">Double current &amp; capacity for Xiaomi/OnePlus/Oppo dual-cell devices</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_save">Save</string>
+    <string name="action_reset_auto">Auto</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="settings_section_telemetry">Telemetry &amp; Simulation</string>
+    <string name="settings_mock_mode_title">Demo / Mock Mode</string>
+    <string name="settings_mock_mode_subtitle">Simulate realistic battery sensors (recommended on emulators)</string>
+    <string name="settings_mock_scenario">Simulation Scenario</string>
+    <string name="scenario_fast_charge">Fast Charging (27W)</string>
+    <string name="scenario_super_fast">Super Fast (65W)</string>
+    <string name="scenario_discharging">Normal Discharge</string>
+    <string name="scenario_thermal_stress">Thermal Stress (44°C)</string>
+
+    <string name="settings_section_appearance">Appearance &amp; Localization</string>
+    <string name="settings_theme_title">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+
+    <string name="settings_language_title">Language</string>
+    <string name="lang_english">English</string>
+    <string name="lang_persian">فارسی (RTL)</string>
+
+    <string name="settings_temp_unit_title">Temperature Unit</string>
+    <string name="unit_celsius">Celsius (°C)</string>
+    <string name="unit_fahrenheit">Fahrenheit (°F)</string>
+
+    <string name="settings_section_about">About Sysora</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_zero_drain_note">Foreground-only telemetry collection • Zero background drain</string>
+</resources>

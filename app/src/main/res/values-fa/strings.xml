@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">سیسورا</string>
+    <string name="app_tagline">تحلیلگر سلامت و تله‌متری باتری</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">داشبورد</string>
+    <string name="nav_history">تاریخچه</string>
+    <string name="nav_analytics">تحلیل‌ها</string>
+    <string name="nav_settings">تنظیمات</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">تله‌متری سیسورا</string>
+    <string name="badge_demo_mode">حالت آزمایشی</string>
+    <string name="badge_live_sensor">سنسور زنده</string>
+    <string name="badge_emulator_detected">شبیه‌ساز شناسایی شد</string>
+    <string name="label_power_wattage">توان</string>
+    <string name="label_charge_counter">ظرفیت لحظه‌ای</string>
+    <string name="label_plugged_source">منبع تغذیه</string>
+    <string name="label_charger_speed">سرعت شارژ</string>
+
+    <!-- Telemetry Cards -->
+    <string name="metric_temperature">دما</string>
+    <string name="metric_voltage">ولتاژ</string>
+    <string name="metric_current">جریان</string>
+    <string name="metric_health">سلامت</string>
+    <string name="metric_technology">فناوری</string>
+    <string name="metric_cycle_count">تعداد چرخه</string>
+    <string name="value_unavailable">نامشخص</string>
+    <string name="hint_cycles_android14">نیازمند اندروید ۱۴+ یا پشتیبانی سازنده</string>
+    <string name="hint_current_charging">جریان ورودی شارژ</string>
+    <string name="hint_current_discharging">مصرف لحظه‌ای سیستم</string>
+
+    <!-- Battery Status -->
+    <string name="status_charging">در حال شارژ</string>
+    <string name="status_discharging">در حال دشارژ</string>
+    <string name="status_full">شارژ کامل</string>
+    <string name="status_not_charging">عدم شارژ</string>
+    <string name="status_unknown">نامشخص</string>
+
+    <!-- Plugged Sources -->
+    <string name="source_ac">آداپتور برق</string>
+    <string name="source_usb">پورت USB</string>
+    <string name="source_wireless">شارژ بی‌سیم</string>
+    <string name="source_dock">داک</string>
+    <string name="source_battery">روی باتری</string>
+
+    <!-- Charger Speed -->
+    <string name="speed_slow">آهسته</string>
+    <string name="speed_standard">استاندارد</string>
+    <string name="speed_fast">فست شارژ</string>
+    <string name="speed_super_fast">سوپر فست</string>
+    <string name="speed_idle">آماده‌به‌کار</string>
+
+    <!-- Health States -->
+    <string name="health_good">سالم</string>
+    <string name="health_overheat">داغ شدن بیش‌ازحد</string>
+    <string name="health_dead">خراب</string>
+    <string name="health_over_voltage">اضافه‌ولتاژ</string>
+    <string name="health_unspecified_failure">خطای نامشخص</string>
+    <string name="health_cold">سرد</string>
+    <string name="health_unknown">نامشخص</string>
+
+    <!-- History & Analytics -->
+    <string name="history_title">تاریخچه شارژ</string>
+    <string name="history_subtitle">فاز ۲ • ثبت‌کننده جلسات و دما</string>
+    <string name="history_description">ساختار پایگاه‌داده Room آماده شده است. گزارش جلسات شارژ، نوسانات دما و نمودارهای دشارژ در فاز ۲ در این بخش نمایش داده می‌شوند.</string>
+    <string name="history_db_ready">پایگاه‌داده محلی Room آماده است</string>
+    <string name="history_retention_30d">گزارش رویدادمحور ۳۰ روزه جلسات</string>
+    <string name="history_screen_on_drain">مصرف صفحه روشن</string>
+    <string name="history_screen_off_drain">مصرف صفحه خاموش</string>
+    <string name="history_tracked_duration">ثبت‌شده: %1$s</string>
+    <string name="history_filter_all">همه</string>
+    <string name="history_filter_charging">شارژ</string>
+    <string name="history_filter_discharging">دشارژ</string>
+    <string name="history_active_badge">فعال</string>
+    <string name="history_discharge_title">دشارژ باتری</string>
+    <string name="history_metric_duration">مدت‌زمان</string>
+    <string name="history_metric_mah_added">ظرفیت اضافه‌شده</string>
+    <string name="history_metric_avg_watts">میانگین توان</string>
+    <string name="history_metric_peak_temp">اوج دما</string>
+    <string name="history_metric_sot_rate">صفحه روشن</string>
+    <string name="history_metric_idle_rate">صفحه خاموش</string>
+    <string name="history_empty_title">هنوز جلسه‌ای ثبت نشده است</string>
+    <string name="history_empty_description">سیسورا هنگام اتصال یا قطع شارژر، جلسات شارژ و مصرف را به‌صورت خودکار و بدون مصرف باتری در پس‌زمینه ثبت می‌کند.</string>
+    <string name="history_load_sample">بارگذاری تاریخچه نمونه</string>
+    <string name="history_clear">پاک کردن تاریخچه</string>
+
+    <string name="analytics_title">تحلیل سلامت</string>
+    <string name="analytics_subtitle">فاز ۳ • پیش‌بینی طول عمر باتری</string>
+    <string name="analytics_description">برآورد ظرفیت واقعی (mAh)، درصد فرسودگی و پیش‌بینی عمر باقی‌مانده باتری از روی چرخه‌های شارژ در این بخش محاسبه می‌شود.</string>
+    <string name="analytics_engine_ready">موتور تله‌متری فعال است</string>
+    <string name="analytics_estimate_badge">برآورد آماری ظرفیت و فرسودگی باتری</string>
+    <string name="analytics_estimated_health">سلامت تخمینی</string>
+    <string name="analytics_calibrating_short">در حال کالیبره</string>
+    <string name="analytics_est_vs_design">ظرفیت تخمینی / کارخانه</string>
+    <string name="analytics_dual_cell_badge">دوسلولی ۲x</string>
+    <string name="analytics_capacity_manual">دستی</string>
+    <string name="analytics_capacity_auto">خودکار</string>
+    <string name="analytics_daily_cycles">چرخه / روز</string>
+    <string name="analytics_avg_temp">میانگین دمای شارژ</string>
+    <string name="analytics_high_soc_share">شارژ ≥۸۵٪</string>
+    <string name="analytics_trend_title">روند ۳۰ روزه فرسودگی و دما</string>
+    <string name="analytics_high_temp_count">%1$d جلسه ≥۴۰°C</string>
+    <string name="analytics_trend_empty">برای نمایش نمودار روند، حداقل ۲ روز سابقه شارژ ثبت کنید.</string>
+    <string name="analytics_legend_temp">اوج دما</string>
+    <string name="analytics_legend_cycles">چرخه‌های روزانه</string>
+    <string name="analytics_lifespan_title">تخمین‌گر طول عمر</string>
+    <string name="analytics_estimate_pill">تخمینی</string>
+    <string name="analytics_lifespan_needs_data">برای تخمین عمر باقی‌مانده تا ۸۰٪ سلامت، حداقل یک شارژ +۲۰٪ کامل کنید.</string>
+    <string name="analytics_below_80_message">ظرفیت تخمینی در حد ۸۰٪ ظرفیت کارخانه یا کمتر است. خنک نگه داشتن دستگاه و پرهیز از دشارژ کامل به کاهش فرسودگی کمک می‌کند.</string>
+    <string name="analytics_current_habits">با عادت فعلی (تا ۸۰٪)</string>
+    <string name="analytics_months_value">~%1$d ماه</string>
+    <string name="analytics_monthly_wear">فرسودگی تخمینی: ~%1$s%%/ماه</string>
+    <string name="analytics_what_if_title">اگر &lt;۸۰٪ و خنک‌تر</string>
+    <string name="analytics_bonus_months">+%1$d ماه عمر بیشتر</string>
+    <string name="analytics_already_optimal">در وضعیت بهینه</string>
+    <string name="analytics_disclaimer">این ارقام برآورد آماری بر اساس جلسات ثبت‌شده، دما و چرخه‌ها هستند و تضمین سخت‌افزاری محسوب نمی‌شوند.</string>
+    <string name="confidence_uncalibrated">کالیبراسیون: %1$d/%2$d جلسه — نیازمند شارژ +۲۰٪</string>
+    <string name="confidence_low">کالیبراسیون: %1$d/%2$d جلسه — اطمینان پایین</string>
+    <string name="confidence_medium">کالیبراسیون: %1$d/%2$d جلسه — اطمینان متوسط</string>
+    <string name="confidence_good">کالیبره‌شده: %1$d جلسه — اطمینان خوب</string>
+    <string name="confidence_high">پروفایل ۳۰ روزه کامل — اطمینان بالا</string>
+
+    <!-- Recommendations & Smart Alerts -->
+    <string name="analytics_recommendations_title">توصیه‌های شخصی‌سازی‌شده</string>
+    <string name="rec_action_enable_80">فعال‌سازی هشدار ۸۰٪</string>
+    <string name="rec_high_temp_title">دمای بالای شارژ</string>
+    <string name="rec_high_temp_desc">میانگین اوج دمای شارژ %1$s است. خارج کردن قاب ضخیم هنگام فست شارژ و دوری از محیط‌های گرم به کاهش فرسودگی کمک می‌کند.</string>
+    <string name="rec_full_charges_title">شارژ مکرر بالای ۹۰٪</string>
+    <string name="rec_full_charges_desc">%1$s%% از شارژهای اخیر به بالای ۹۰٪ رسیده‌اند. فعال‌سازی هشدار ۸۰٪ فشار ولتاژ بالا را کاهش می‌دهد.</string>
+    <string name="rec_idle_drain_title">مصرف بالای حالت آماده‌به‌کار</string>
+    <string name="rec_idle_drain_desc">میانگین مصرف در صفحه خاموش %1$s%%/ساعت است. برنامه‌های پس‌زمینه، Always-On Display یا آنتن‌دهی ضعیف را بررسی کنید.</string>
+    <string name="rec_sot_drain_title">مصرف زیاد در صفحه روشن</string>
+    <string name="rec_sot_drain_desc">میانگین مصرف صفحه روشن %1$s%%/ساعت است. کاهش روشنایی یا نرخ نوسازی نمایشگر دوام روزانه را افزایش می‌دهد.</string>
+    <string name="rec_calibration_title">کالیبراسیون در حال انجام</string>
+    <string name="rec_calibration_desc">برای افزایش دقت تخمین ظرفیت واقعی و طول عمر، %1$d شارژ +۲۰٪ دیگر انجام دهید.</string>
+    <string name="rec_optimal_title">عادت‌های سالم باتری</string>
+    <string name="rec_optimal_desc">دمای شارژ و مصرف آماده‌به‌کار در وضعیت متعادلی هستند. همچنان از دشارژ کامل ۰٪ و گرمای زیاد پرهیز کنید.</string>
+
+    <string name="channel_charge_limit_name">هشدار محدودیت شارژ</string>
+    <string name="channel_charge_limit_desc">اعلان هنگام رسیدن شارژ به درصد هدف</string>
+    <string name="channel_high_temp_name">هشدار دمای بالا</string>
+    <string name="channel_high_temp_desc">هشدار هنگام عبور دمای باتری از آستانه مجاز</string>
+    <string name="notif_charge_limit_title">شارژ به هدف رسید (%1$d%%)</string>
+    <string name="notif_charge_limit_body">شارژ باتری به %1$d%% رسید. جدا کردن شارژر به حفظ سلامت بلندمدت باتری کمک می‌کند.</string>
+    <string name="notif_high_temp_title">دمای بالای باتری (%1$s)</string>
+    <string name="notif_high_temp_body">دمای باتری بالا رفته است. قاب ضخیم را جدا کنید یا شارژ سریع را متوقف نمایید.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_section_alerts">هشدارهای هوشمند</string>
+    <string name="settings_notif_permission_needed">برای نمایش هشدارهای باتری، مجوز اعلان لازم است</string>
+    <string name="action_grant">اعطای مجوز</string>
+    <string name="settings_charge_limit_title">هشدار محدودیت شارژ</string>
+    <string name="settings_charge_limit_subtitle">اعلان هنگام رسیدن باتری به درصد هدف</string>
+    <string name="settings_high_temp_title">هشدار دمای بالا</string>
+    <string name="settings_high_temp_subtitle">هشدار هنگام عبور دما از آستانه تعیین‌شده</string>
+    <string name="settings_section_data">مدیریت داده‌ها</string>
+    <string name="settings_export_json">خروجی JSON</string>
+    <string name="settings_reset_data">پاکسازی داده‌ها</string>
+    <string name="settings_reset_dialog_title">پاکسازی تاریخچه و کالیبراسیون؟</string>
+    <string name="settings_reset_dialog_desc">تمام جلسات شارژ، دشارژ و خلاصه‌های ۳۰ روزه به‌صورت دائمی پاک می‌شوند.</string>
+    <string name="action_reset">پاکسازی</string>
+    <string name="settings_section_hardware">سخت‌افزار و کالیبراسیون باتری</string>
+    <string name="settings_design_capacity_title">ظرفیت اسمی کارخانه</string>
+    <string name="settings_capacity_source_manual">تأییدشده توسط کاربر</string>
+    <string name="settings_capacity_source_powerprofile">پروفایل سیستم</string>
+    <string name="settings_capacity_source_default">برآورد پیش‌فرض</string>
+    <string name="settings_design_capacity_dialog_desc">ظرفیت اسمی باتری گوشی خود را بر حسب mAh (بین ۸۰۰ تا ۲۰,۰۰۰) وارد کنید تا درصد سلامت دقیق‌تر محاسبه شود.</string>
+    <string name="settings_design_capacity_label">ظرفیت (mAh)</string>
+    <string name="settings_detected_capacity_hint">تشخیص سیستم: %1$d mAh</string>
+    <string name="settings_dual_cell_title">باتری دوسلولی (2x)</string>
+    <string name="settings_dual_cell_subtitle">ضریب ۲ برابری جریان و ظرفیت برای گوشی‌های دوسلولی (شیائومی/وان‌پلاس/اوپو)</string>
+    <string name="action_edit">ویرایش</string>
+    <string name="action_save">ذخیره</string>
+    <string name="action_reset_auto">خودکار</string>
+    <string name="action_cancel">لغو</string>
+    <string name="settings_section_telemetry">تله‌متری و شبیه‌سازی</string>
+    <string name="settings_mock_mode_title">حالت دمو / شبیه‌ساز</string>
+    <string name="settings_mock_mode_subtitle">شبیه‌سازی سنسورهای واقعی باتری (مناسب برای شبیه‌ساز اندروید)</string>
+    <string name="settings_mock_scenario">سناریوی شبیه‌سازی</string>
+    <string name="scenario_fast_charge">شارژ سریع (۲۷ وات)</string>
+    <string name="scenario_super_fast">شارژ فوق‌سریع (۶۵ وات)</string>
+    <string name="scenario_discharging">دشارژ عادی</string>
+    <string name="scenario_thermal_stress">فشار حرارتی (۴۴°C)</string>
+
+    <string name="settings_section_appearance">ظاهر و زبان</string>
+    <string name="settings_theme_title">پوسته</string>
+    <string name="theme_system">سیستم</string>
+    <string name="theme_dark">تیره</string>
+    <string name="theme_light">روشن</string>
+
+    <string name="settings_language_title">زبان برنامه</string>
+    <string name="lang_english">English</string>
+    <string name="lang_persian">فارسی (راست‌به‌چپ)</string>
+
+    <string name="settings_temp_unit_title">واحد دما</string>
+    <string name="unit_celsius">سانتی‌گراد (°C)</string>
+    <string name="unit_fahrenheit">فارنهایت (°F)</string>
+
+    <string name="settings_section_about">درباره سیسورا</string>
+    <string name="settings_version">نسخه %1$s</string>
+    <string name="settings_zero_drain_note">جمع‌آوری تله‌متری فقط در پیش‌زمینه • بدون مصرف باتری در پس‌زمینه</string>
+</resources>
