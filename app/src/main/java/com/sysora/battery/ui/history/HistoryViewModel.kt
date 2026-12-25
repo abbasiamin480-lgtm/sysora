@@ -1,5 +1,6 @@
 package com.sysora.battery.ui.history
 
+import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -8,10 +9,12 @@ import com.sysora.battery.data.local.DischargeSessionEntity
 import com.sysora.battery.data.model.TemperatureUnit
 import com.sysora.battery.data.repository.HistoryRepository
 import com.sysora.battery.data.repository.SettingsRepository
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -36,6 +39,7 @@ sealed interface HistoryTimelineItem {
     }
 }
 
+@Immutable
 data class HistoryUiState(
     val filter: HistoryFilter = HistoryFilter.ALL,
     val timelineItems: List<HistoryTimelineItem> = emptyList(),
@@ -93,25 +97,27 @@ class HistoryViewModel(
             temperatureUnit = prefs.temperatureUnit,
             isMockModeEnabled = prefs.isMockModeEnabled
         )
-    }.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(stopTimeoutMillis = 5_000L),
-        initialValue = HistoryUiState()
-    )
+    }
+        .flowOn(Dispatchers.IO)
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(stopTimeoutMillis = 5_000L),
+            initialValue = HistoryUiState()
+        )
 
     fun setFilter(filter: HistoryFilter) {
         selectedFilter.value = filter
     }
 
     fun loadSampleHistory() {
-        viewModelScope.launch {
-            historyRepository.seedSampleHistory()
+        viewModelScope.launch(Dispatchers.IO) {
+            runCatching { historyRepository.seedSampleHistory() }
         }
     }
 
     fun clearHistory() {
-        viewModelScope.launch {
-            historyRepository.clearHistory()
+        viewModelScope.launch(Dispatchers.IO) {
+            runCatching { historyRepository.clearHistory() }
         }
     }
 

@@ -1,5 +1,7 @@
 # Build & Gradle outputs
 *.iml
+*.apk
+*.aab
 .gradle/
 **/.gradle/
 build/

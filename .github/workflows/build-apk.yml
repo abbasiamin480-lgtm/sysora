@@ -10,7 +10,7 @@ on:
 
 jobs:
   build:
-    name: Test, Lint & Build APK
+    name: Test, Release APK & Lint
     runs-on: ubuntu-latest
 
     steps:
@@ -32,16 +32,7 @@ jobs:
       - name: Run unit tests
         run: ./gradlew testDebugUnitTest --stacktrace
 
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace
-
-      - name: Prepare Debug APK artifact
-        run: |
-          mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/Sysora-v1.0.0-debug.apk
-
-      - name: Build Signed Release APK (on version tags when secrets are configured)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Build R8-Minified Release APK
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -54,13 +45,17 @@ jobs:
             export SIGNING_STORE_PASSWORD="$KEYSTORE_PASSWORD"
             export SIGNING_KEY_ALIAS="$KEY_ALIAS"
             export SIGNING_KEY_PASSWORD="$KEY_PASSWORD"
-            ./gradlew assembleRelease --stacktrace
-            cp app/build/outputs/apk/release/app-release.apk "dist/Sysora-${GITHUB_REF_NAME}-release.apk"
           else
-            echo "::notice::Release signing secrets (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD) are not configured. Skipping signed release APK."
+            echo "::notice::Custom release signing secrets not configured; using debug keystore fallback for installable R8 release APK."
           fi
+          ./gradlew assembleRelease --stacktrace
 
-      - name: Upload APK artifact
+      - name: Prepare Release APK artifact
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk dist/Sysora-v2.0.0-release.apk
+
+      - name: Upload Release APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Sysora-APK

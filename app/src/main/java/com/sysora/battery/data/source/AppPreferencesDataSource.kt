@@ -14,17 +14,26 @@ import com.sysora.battery.data.model.AppThemeMode
 import com.sysora.battery.data.model.MockScenario
 import com.sysora.battery.data.model.TemperatureUnit
 import com.sysora.battery.data.model.UserPreferences
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "sysora_settings")
 
 class AppPreferencesDataSource(private val context: Context) {
 
-    private val isEmulator = TelemetryNormalizer.isEmulator()
-    private val detectedCapacity = DesignCapacityDetector.detectDesignCapacityMah(context)
+    private val isEmulator: Boolean by lazy { TelemetryNormalizer.isEmulator() }
 
-    val preferences: Flow<UserPreferences> = context.dataStore.data.map { prefs ->
+    private val detectedCapacityFlow: Flow<Int?> = flow {
+        emit(DesignCapacityDetector.detectDesignCapacityMah(context))
+    }.flowOn(Dispatchers.IO)
+
+    val preferences: Flow<UserPreferences> = combine(
+        context.dataStore.data,
+        detectedCapacityFlow
+    ) { prefs, detectedCapacity ->
         UserPreferences(
             isMockModeEnabled = prefs[KEY_MOCK_MODE] ?: isEmulator,
             mockScenario = prefs[KEY_MOCK_SCENARIO]?.let { name ->
@@ -48,7 +57,8 @@ class AppPreferencesDataSource(private val context: Context) {
                 ?: UserPreferences.DEFAULT_CHARGE_LIMIT_PERCENT).coerceIn(60, 100),
             highTempAlertEnabled = prefs[KEY_HIGH_TEMP_ALERT_ENABLED] ?: true,
             highTempThresholdCelsius = (prefs[KEY_HIGH_TEMP_THRESHOLD_C]
-                ?: UserPreferences.DEFAULT_HIGH_TEMP_THRESHOLD_C).coerceIn(35.0, 55.0)
+                ?: UserPreferences.DEFAULT_HIGH_TEMP_THRESHOLD_C).coerceIn(35.0, 55.0),
+            hasCompletedOnboarding = prefs[KEY_ONBOARDING_DONE] ?: false
         )
     }
 
@@ -104,6 +114,10 @@ class AppPreferencesDataSource(private val context: Context) {
         }
     }
 
+    suspend fun setHasCompletedOnboarding(completed: Boolean) {
+        context.dataStore.edit { it[KEY_ONBOARDING_DONE] = completed }
+    }
+
     private companion object {
         val KEY_MOCK_MODE = booleanPreferencesKey("mock_mode_enabled")
         val KEY_MOCK_SCENARIO = stringPreferencesKey("mock_scenario")
@@ -116,5 +130,6 @@ class AppPreferencesDataSource(private val context: Context) {
         val KEY_CHARGE_LIMIT_PCT = intPreferencesKey("charge_limit_percent")
         val KEY_HIGH_TEMP_ALERT_ENABLED = booleanPreferencesKey("high_temp_alert_enabled")
         val KEY_HIGH_TEMP_THRESHOLD_C = doublePreferencesKey("high_temp_threshold_celsius")
+        val KEY_ONBOARDING_DONE = booleanPreferencesKey("onboarding_completed")
     }
 }

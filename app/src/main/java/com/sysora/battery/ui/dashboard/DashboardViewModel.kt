@@ -1,6 +1,8 @@
 package com.sysora.battery.ui.dashboard
 
+import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
+import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.sysora.battery.data.model.BatteryTelemetry
@@ -13,6 +15,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 
+@Immutable
 data class DashboardUiState(
     val telemetry: BatteryTelemetry = BatteryTelemetry(),
     val temperatureUnit: TemperatureUnit = TemperatureUnit.CELSIUS,

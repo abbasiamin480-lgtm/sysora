@@ -7,10 +7,12 @@ import android.content.IntentFilter
 import android.os.BatteryManager
 import android.os.Build
 import com.sysora.battery.data.model.BatteryTelemetry
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
@@ -62,7 +64,7 @@ class SystemBatteryDataSource(private val context: Context) {
             tickerJob.cancel()
             runCatching { context.unregisterReceiver(receiver) }
         }
-    }
+    }.flowOn(Dispatchers.IO)
 
     /**
      * Reads the current sticky ACTION_BATTERY_CHANGED intent and BatteryManager properties once

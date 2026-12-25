@@ -26,6 +26,7 @@ interface SettingsRepository {
     suspend fun setChargeLimitPercent(percent: Int)
     suspend fun setHighTempAlertEnabled(enabled: Boolean)
     suspend fun setHighTempThresholdCelsius(thresholdCelsius: Double)
+    suspend fun setHasCompletedOnboarding(completed: Boolean)
 }
 
 class DefaultSettingsRepository(
@@ -86,5 +87,9 @@ class DefaultSettingsRepository(
 
     override suspend fun setHighTempThresholdCelsius(thresholdCelsius: Double) {
         preferencesDataSource.setHighTempThresholdCelsius(thresholdCelsius)
+    }
+
+    override suspend fun setHasCompletedOnboarding(completed: Boolean) {
+        preferencesDataSource.setHasCompletedOnboarding(completed)
     }
 }

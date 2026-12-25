@@ -89,16 +89,22 @@ class SettingsViewModel(
         }
     }
 
+    fun setHasCompletedOnboarding(completed: Boolean) {
+        viewModelScope.launch {
+            runCatching { settingsRepository.setHasCompletedOnboarding(completed) }
+        }
+    }
+
     fun exportReport(onShareIntentReady: (Intent) -> Unit) {
         viewModelScope.launch {
-            val intent = reportExporter.createShareIntent()
-            onShareIntentReady(intent)
+            runCatching { reportExporter.createShareIntent() }
+                .onSuccess { intent -> onShareIntentReady(intent) }
         }
     }
 
     fun resetAllHistory() {
         viewModelScope.launch {
-            historyRepository.clearHistory()
+            runCatching { historyRepository.clearHistory() }
         }
     }
 

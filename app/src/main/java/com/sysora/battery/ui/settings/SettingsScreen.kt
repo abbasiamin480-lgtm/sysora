@@ -1,9 +1,7 @@
 package com.sysora.battery.ui.settings
 
 import android.Manifest
-import android.content.Intent
 import android.os.Build
-import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
@@ -27,6 +25,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AdminPanelSettings
 import androidx.compose.material.icons.rounded.BatteryAlert
 import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.BatterySaver
@@ -65,6 +64,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import com.sysora.battery.BuildConfig
 import com.sysora.battery.R
 import com.sysora.battery.data.model.AppLanguage
@@ -74,6 +75,7 @@ import com.sysora.battery.data.model.TemperatureUnit
 import com.sysora.battery.data.model.UserPreferences
 import com.sysora.battery.monitor.BatteryAlertManager
 import com.sysora.battery.ui.theme.LocalSysoraStatusColors
+import com.sysora.battery.util.PermissionHelper
 import java.util.Locale
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -93,6 +95,7 @@ fun SettingsScreen(
     onSelectTemperatureUnit: (TemperatureUnit) -> Unit,
     onExportReport: () -> Unit,
     onResetHistory: () -> Unit,
+    onOpenPermissionsWizard: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val statusColors = LocalSysoraStatusColors.current
@@ -103,6 +106,10 @@ fun SettingsScreen(
         mutableStateOf(BatteryAlertManager.hasNotificationPermission(context))
     }
 
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        hasNotifPermission = BatteryAlertManager.hasNotificationPermission(context)
+    }
+
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { granted ->
@@ -110,8 +117,10 @@ fun SettingsScreen(
     }
 
     fun requestNotificationPermissionIfNeeded() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !hasNotifPermission) {
-            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !hasNotifPermission) {
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
         }
     }
 
@@ -404,15 +413,15 @@ fun SettingsScreen(
                                 TextButton(
                                     onClick = {
                                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                                            notificationPermissionLauncher.launch(
-                                                Manifest.permission.POST_NOTIFICATIONS
-                                            )
-                                        } else {
-                                            val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
-                                                putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-                                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                            runCatching {
+                                                notificationPermissionLauncher.launch(
+                                                    Manifest.permission.POST_NOTIFICATIONS
+                                                )
+                                            }.onFailure {
+                                                PermissionHelper.openAppNotificationSettings(context)
                                             }
-                                            context.startActivity(intent)
+                                        } else {
+                                            PermissionHelper.openAppNotificationSettings(context)
                                         }
                                     }
                                 ) {
@@ -658,41 +667,56 @@ fun SettingsScreen(
             }
         }
 
-        // Section 5: Data Management
+        // Section 5: Data & Permissions Management
         item {
             SettingsSectionCard(title = stringResource(R.string.settings_section_data)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     OutlinedButton(
-                        onClick = onExportReport,
-                        modifier = Modifier.weight(1f)
+                        onClick = onOpenPermissionsWizard,
+                        modifier = Modifier.fillMaxWidth()
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.IosShare,
+                            imageVector = Icons.Rounded.AdminPanelSettings,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(text = stringResource(R.string.settings_export_json))
+                        Text(text = stringResource(R.string.settings_permissions_wizard))
                     }
 
-                    OutlinedButton(
-                        onClick = { showResetDialog = true },
-                        modifier = Modifier.weight(1f)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.DeleteSweep,
-                            contentDescription = null,
-                            tint = statusColors.critical,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = stringResource(R.string.settings_reset_data),
-                            color = statusColors.critical
-                        )
+                        OutlinedButton(
+                            onClick = onExportReport,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.IosShare,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(text = stringResource(R.string.settings_export_json))
+                        }
+
+                        OutlinedButton(
+                            onClick = { showResetDialog = true },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.DeleteSweep,
+                                contentDescription = null,
+                                tint = statusColors.critical,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = stringResource(R.string.settings_reset_data),
+                                color = statusColors.critical
+                            )
+                        }
                     }
                 }
             }

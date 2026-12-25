@@ -69,6 +69,7 @@ object BatteryHealthEngine {
         isDualCellBattery: Boolean,
         nowMillis: Long = System.currentTimeMillis()
     ): BatteryHealthAnalysis {
+        val safeDesignMah = designCapacityMah.coerceIn(800, 20_000)
         val validEstimates = mutableListOf<Pair<Double, Int>>() // (fullCapacityMah, weightDeltaPct)
 
         val completedCharges = chargeSessions.filter { !it.isActive }
@@ -78,11 +79,13 @@ object BatteryHealthEngine {
 
             val multiplier = if (isDualCellBattery && !session.isMockData) 2.0 else 1.0
             val mahAdded = estimateSessionMahAdded(session)?.times(multiplier) ?: continue
-            if (mahAdded <= 0.0) continue
+            if (!mahAdded.isFinite() || mahAdded <= 0.0) continue
 
             val fullCapacity = mahAdded / (deltaPct / 100.0)
             // Reject extreme sensor outliers
-            if (fullCapacity in (designCapacityMah * 0.45)..(designCapacityMah * 1.15)) {
+            if (fullCapacity.isFinite() &&
+                fullCapacity in (safeDesignMah * 0.45)..(safeDesignMah * 1.15)
+            ) {
                 validEstimates.add(fullCapacity to deltaPct)
             }
         }
@@ -90,13 +93,17 @@ object BatteryHealthEngine {
         val estimatedCapacityMah: Int? = if (validEstimates.isNotEmpty()) {
             val totalWeight = validEstimates.sumOf { it.second }.toDouble()
             val weightedSum = validEstimates.sumOf { (cap, weight) -> cap * weight }
-            (weightedSum / totalWeight).roundToInt()
+            if (totalWeight > 0.0 && weightedSum.isFinite()) {
+                (weightedSum / totalWeight).roundToInt()
+            } else {
+                null
+            }
         } else {
             null
         }
 
         val estimatedHealthPercent: Double? = estimatedCapacityMah?.let { est ->
-            ((est.toDouble() / designCapacityMah.toDouble()) * 100.0).coerceIn(40.0, 100.0)
+            ((est.toDouble() / safeDesignMah.toDouble()) * 100.0).coerceIn(40.0, 100.0)
         }
 
         val spanDays = computeHistorySpanDays(chargeSessions, dischargeSessions, nowMillis)

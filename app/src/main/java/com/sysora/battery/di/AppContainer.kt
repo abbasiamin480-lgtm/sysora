@@ -7,8 +7,10 @@ import com.sysora.battery.data.local.SysoraDatabase
 import com.sysora.battery.data.repository.BatteryRepository
 import com.sysora.battery.data.repository.DefaultBatteryRepository
 import com.sysora.battery.data.repository.DefaultHistoryRepository
+import com.sysora.battery.data.repository.DefaultOptimizerRepository
 import com.sysora.battery.data.repository.DefaultSettingsRepository
 import com.sysora.battery.data.repository.HistoryRepository
+import com.sysora.battery.data.repository.OptimizerRepository
 import com.sysora.battery.data.repository.SettingsRepository
 import com.sysora.battery.data.source.AppPreferencesDataSource
 import com.sysora.battery.data.source.MockBatteryDataSource
@@ -16,6 +18,7 @@ import com.sysora.battery.data.source.SystemBatteryDataSource
 import com.sysora.battery.monitor.BatteryAlertManager
 import com.sysora.battery.monitor.BatterySessionTracker
 import com.sysora.battery.monitor.SessionStateStore
+import com.sysora.battery.optimizer.AppScannerDataSource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -97,5 +100,13 @@ class AppContainer(context: Context) {
             historyRepository = historyRepository,
             settingsRepository = settingsRepository
         )
+    }
+
+    private val appScannerDataSource by lazy {
+        AppScannerDataSource(appContext)
+    }
+
+    val optimizerRepository: OptimizerRepository by lazy {
+        DefaultOptimizerRepository(scannerDataSource = appScannerDataSource)
     }
 }

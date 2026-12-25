@@ -4,10 +4,75 @@
     <string name="app_tagline">تحلیلگر سلامت و تله‌متری باتری</string>
 
     <!-- Navigation -->
+    <string name="nav_hub">خانه</string>
+    <string name="nav_optimize">بهینه‌ساز</string>
     <string name="nav_dashboard">داشبورد</string>
     <string name="nav_history">تاریخچه</string>
     <string name="nav_analytics">تحلیل‌ها</string>
     <string name="nav_settings">تنظیمات</string>
+    <string name="action_back">بازگشت</string>
+    <string name="action_refresh">به‌روزرسانی</string>
+
+    <!-- Onboarding Wizard -->
+    <string name="onboarding_title">به سیسورا خوش آمدید</string>
+    <string name="onboarding_subtitle">برای پایش کامل سلامت باتری، شناسایی برنامه‌های پرمصرف و هشدارهای هوشمند، مجوزهای اختیاری زیر را فعال کنید.</string>
+    <string name="onboarding_continue">ورود به سیسورا</string>
+    <string name="onboarding_skip">فعلاً رد شو</string>
+    <string name="perm_usage_title">دسترسی به مصرف برنامه‌ها</string>
+    <string name="perm_usage_desc">برنامه‌های پرمصرف پس‌زمینه را شناسایی می‌کند تا با یک لمس آن‌ها را بهینه یا متوقف کنید.</string>
+    <string name="perm_notif_title">هشدارهای هوشمند</string>
+    <string name="perm_notif_desc">اعلان رسیدن شارژ به سقف دلخواه (مثلاً ۸۰٪) و هشدار داغ شدن باتری را ارسال می‌کند.</string>
+    <string name="perm_battery_opt_title">پایش بدون محدودیت در پس‌زمینه</string>
+    <string name="perm_battery_opt_desc">مانع از توقف ثبت جلسات شارژ و مصرف توسط بهینه‌سازهای تهاجمی گوشی می‌شود.</string>
+    <string name="perm_optional_label">اختیاری</string>
+    <string name="perm_granted">فعال</string>
+
+    <!-- Dashboard Hub -->
+    <string name="hub_subtitle">سلامت و بهینه‌سازی باتری</string>
+    <string name="hub_hero_health_line">سلامت تخمینی: %1$s</string>
+    <string name="hub_section_modules">بخش‌های سیسورا</string>
+    <string name="hub_mod_optimizer">بهینه‌سازی باتری</string>
+    <string name="hub_mod_optimizer_sub">امتیاز: %1$d%% • %2$d برنامه فعال</string>
+    <string name="hub_mod_telemetry">پایش زنده و تست شارژر</string>
+    <string name="hub_mod_telemetry_sub">توان، ولتاژ و سرعت شارژ</string>
+    <string name="hub_mod_analytics">آنالیز و پیش‌بینی عمر</string>
+    <string name="hub_mod_history">تاریخچه شارژ و مصرف</string>
+    <string name="hub_mod_history_sub">%1$d جلسه ثبت‌شده</string>
+    <string name="hub_mod_settings">هشدارها و تنظیمات</string>
+    <string name="hub_mod_settings_sub">آستانه‌ها، پوسته و فارسی/انگلیسی</string>
+    <string name="hub_system_info_title">اطلاعات دستگاه و برنامه‌ها</string>
+    <string name="hub_grant_usage_hint">برای مشاهده برنامه‌های پرمصرف، دسترسی Usage Access را فعال کنید.</string>
+    <string name="hub_top_apps_title">برنامه‌های پرمصرف اخیر</string>
+    <string name="hub_open_optimizer">باز کردن بهینه‌ساز</string>
+
+    <!-- One-Click Optimizer -->
+    <string name="optimizer_title">بهینه‌ساز باتری</string>
+    <string name="optimizer_subtitle">اسکن و کاهش مصرف پس‌زمینه</string>
+    <string name="optimizer_score_label">امتیاز بهینه‌سازی</string>
+    <string name="optimizer_status_optimal">وضعیت مصرف بهینه</string>
+    <string name="optimizer_status_moderate">مصرف متوسط در پس‌زمینه</string>
+    <string name="optimizer_status_heavy">مصرف سنگین شناسایی شد</string>
+    <string name="optimizer_cleaned_summary">%1$d برنامه کش‌شده پس‌زمینه پاکسازی شد</string>
+    <string name="optimizer_optimize_now">بهینه‌سازی سریع</string>
+    <string name="optimizer_optimizing">در حال بهینه‌سازی...</string>
+    <string name="optimizer_usage_banner_title">فعال‌سازی اسکن کامل برنامه‌ها</string>
+    <string name="optimizer_usage_banner_desc">برای رتبه‌بندی برنامه‌ها بر اساس مصرف ۲۴ ساعته، دسترسی Usage Access را فعال کنید.</string>
+    <string name="optimizer_system_checks_title">بررسی‌های مصرف سیستم</string>
+    <string name="optimizer_heavy_apps_header">برنامه‌های فعال و اخیر (%1$d)</string>
+    <string name="optimizer_app_usage_minutes">%1$d دقیقه فعال (۲۴ ساعت)</string>
+    <string name="optimizer_app_running">در حال اجرا در حافظه</string>
+    <string name="optimizer_app_recent">فعال در ساعات اخیر</string>
+    <string name="optimizer_force_stop">بستن دستی</string>
+    <string name="optimizer_no_heavy_apps">در حال حاضر برنامه پرمصرفی در پس‌زمینه یافت نشد.</string>
+    <string name="impact_high">بالا</string>
+    <string name="impact_medium">متوسط</string>
+    <string name="impact_low">کم</string>
+    <string name="check_temp">دمای باتری</string>
+    <string name="check_screen_timeout">زمان خاموشی صفحه</string>
+    <string name="check_brightness">روشنایی صفحه</string>
+    <string name="check_power_saver">ذخیره انرژی</string>
+    <string name="check_ok">مناسب</string>
+    <string name="check_tip">بررسی</string>
 
     <!-- Dashboard -->
     <string name="dashboard_title">تله‌متری سیسورا</string>
@@ -156,7 +221,8 @@
     <string name="settings_charge_limit_subtitle">اعلان هنگام رسیدن باتری به درصد هدف</string>
     <string name="settings_high_temp_title">هشدار دمای بالا</string>
     <string name="settings_high_temp_subtitle">هشدار هنگام عبور دما از آستانه تعیین‌شده</string>
-    <string name="settings_section_data">مدیریت داده‌ها</string>
+    <string name="settings_section_data">مدیریت داده‌ها و مجوزها</string>
+    <string name="settings_permissions_wizard">راهنمای مجوزها</string>
     <string name="settings_export_json">خروجی JSON</string>
     <string name="settings_reset_data">پاکسازی داده‌ها</string>
     <string name="settings_reset_dialog_title">پاکسازی تاریخچه و کالیبراسیون؟</string>

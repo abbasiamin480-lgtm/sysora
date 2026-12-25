@@ -548,13 +548,18 @@ private fun WearTrendChartCard(
                     val padV = 12.dp.toPx()
                     val plotW = width - padH * 2
                     val plotH = height - padV * 2
+                    if (plotW <= 0f || plotH <= 0f || points.isEmpty()) return@Canvas
 
                     val minTemp = 20.0
                     val maxTemp = 50.0
-                    val maxCycles = max(1.5, points.maxOf { it.chargeCycles })
+                    val rawMaxCycles = points.maxOfOrNull {
+                        if (it.chargeCycles.isFinite()) it.chargeCycles else 0.0
+                    } ?: 1.5
+                    val maxCycles = max(1.5, rawMaxCycles)
 
                     // 40°C warning threshold line
-                    val threshY = padV + plotH * (1f - ((40.0 - minTemp) / (maxTemp - minTemp)).toFloat())
+                    val threshY = (padV + plotH * (1f - ((40.0 - minTemp) / (maxTemp - minTemp)).toFloat()))
+                        .coerceIn(padV, height - padV)
                     drawLine(
                         color = thresholdColor,
                         start = Offset(padH, threshY),
@@ -576,24 +581,27 @@ private fun WearTrendChartCard(
                     var hasTempStarted = false
 
                     points.forEachIndexed { index, pt ->
-                        val x = padH + index * stepX
+                        val x = (padH + index * stepX).coerceIn(padH, width - padH)
 
                         // Charge cycles bar
-                        val barRatio = (pt.chargeCycles / maxCycles).toFloat().coerceIn(0f, 1f)
+                        val safeCycles = if (pt.chargeCycles.isFinite()) pt.chargeCycles else 0.0
+                        val barRatio = (safeCycles / maxCycles).toFloat()
+                            .takeIf { it.isFinite() }?.coerceIn(0f, 1f) ?: 0f
                         val barH = plotH * barRatio * 0.85f
-                        if (barH > 1f) {
+                        if (barH > 1f && barH.isFinite()) {
                             drawRoundRect(
                                 color = barColor,
-                                topLeft = Offset(x - barW / 2f, height - padV - barH),
+                                topLeft = Offset((x - barW / 2f).coerceAtLeast(0f), height - padV - barH),
                                 size = Size(barW, barH),
                                 cornerRadius = CornerRadius(4.dp.toPx(), 4.dp.toPx())
                             )
                         }
 
                         // Peak temp line
-                        pt.peakTempCelsius?.let { temp ->
-                            val norm = ((temp - minTemp) / (maxTemp - minTemp)).toFloat().coerceIn(0f, 1f)
-                            val y = padV + plotH * (1f - norm)
+                        pt.peakTempCelsius?.takeIf { it.isFinite() }?.let { temp ->
+                            val norm = ((temp - minTemp) / (maxTemp - minTemp)).toFloat()
+                                .takeIf { it.isFinite() }?.coerceIn(0f, 1f) ?: 0f
+                            val y = (padV + plotH * (1f - norm)).coerceIn(padV, height - padV)
                             if (!hasTempStarted) {
                                 tempPath.moveTo(x, y)
                                 hasTempStarted = true
@@ -634,12 +642,15 @@ private fun WearTrendChartCard(
                         )
                     }
 
-                    val firstDay = LocalDate.ofEpochDay(points.first().dateEpochDay)
-                    val lastDay = LocalDate.ofEpochDay(points.last().dateEpochDay)
-                    val fmt = DateTimeFormatter.ofPattern("MMM d", Locale.US)
+                    val dateRangeText = runCatching {
+                        val firstDay = LocalDate.ofEpochDay(points.first().dateEpochDay)
+                        val lastDay = LocalDate.ofEpochDay(points.last().dateEpochDay)
+                        val fmt = DateTimeFormatter.ofPattern("MMM d", Locale.US)
+                        "${firstDay.format(fmt)}–${lastDay.format(fmt)}"
+                    }.getOrDefault("")
                     val thresholdText = if (temperatureUnit == TemperatureUnit.FAHRENHEIT) "104°F" else "40°C"
                     Text(
-                        text = "${firstDay.format(fmt)}–${lastDay.format(fmt)} • ⚠ $thresholdText",
+                        text = if (dateRangeText.isNotEmpty()) "$dateRangeText • ⚠ $thresholdText" else "⚠ $thresholdText",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

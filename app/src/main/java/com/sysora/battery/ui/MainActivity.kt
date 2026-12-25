@@ -1,21 +1,32 @@
 package com.sysora.battery.ui
 
 import android.content.Context
+import android.content.ContextWrapper
+import android.content.res.AssetManager
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -32,6 +43,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -40,6 +52,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.sysora.battery.R
 import com.sysora.battery.SysoraApplication
 import com.sysora.battery.data.model.AppLanguage
 import com.sysora.battery.data.model.UserPreferences
@@ -50,12 +63,19 @@ import com.sysora.battery.ui.dashboard.DashboardScreen
 import com.sysora.battery.ui.dashboard.DashboardViewModel
 import com.sysora.battery.ui.history.HistoryScreen
 import com.sysora.battery.ui.history.HistoryViewModel
-import com.sysora.battery.ui.navigation.SysoraNavDestination
+import com.sysora.battery.ui.hub.HubScreen
+import com.sysora.battery.ui.hub.HubViewModel
+import com.sysora.battery.ui.navigation.SysoraRoutes
+import com.sysora.battery.ui.navigation.SysoraTopLevelDestination
+import com.sysora.battery.ui.onboarding.OnboardingScreen
+import com.sysora.battery.ui.optimizer.OptimizerScreen
+import com.sysora.battery.ui.optimizer.OptimizerViewModel
 import com.sysora.battery.ui.settings.SettingsScreen
 import com.sysora.battery.ui.settings.SettingsViewModel
 import com.sysora.battery.ui.splash.SysoraSplashOverlay
 import com.sysora.battery.ui.theme.SysoraTheme
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Locale
 
 class MainActivity : ComponentActivity() {
@@ -68,19 +88,39 @@ class MainActivity : ComponentActivity() {
         val appContainer = (application as SysoraApplication).container
         var isReady = false
         lifecycleScope.launch {
-            appContainer.settingsRepository.awaitLoaded()
+            withTimeoutOrNull(800L) {
+                appContainer.settingsRepository.awaitLoaded()
+            }
             isReady = true
         }
         splashScreen.setKeepOnScreenCondition { !isReady }
 
         setContent {
-            SysoraRoot(container = appContainer)
+            SysoraRoot(
+                activity = this,
+                container = appContainer
+            )
         }
     }
 }
 
+/**
+ * Preserves the Activity baseContext (so ActivityResultRegistryOwner, OnBackPressedDispatcher,
+ * and startActivity work cleanly) while swapping Resources/Configuration for instant EN/FA switching.
+ */
+private class LocalizedActivityContextWrapper(
+    base: Context,
+    private val localizedResources: Resources
+) : ContextWrapper(base) {
+    override fun getResources(): Resources = localizedResources
+    override fun getAssets(): AssetManager = localizedResources.assets
+}
+
 @Composable
-private fun SysoraRoot(container: AppContainer) {
+private fun SysoraRoot(
+    activity: ComponentActivity,
+    container: AppContainer
+) {
     val settingsViewModel: SettingsViewModel = viewModel(
         factory = SettingsViewModel.factory(
             settingsRepository = container.settingsRepository,
@@ -90,8 +130,8 @@ private fun SysoraRoot(container: AppContainer) {
     )
     val preferences by settingsViewModel.preferences.collectAsStateWithLifecycle()
 
-    val localizedContext = rememberLocalizedContext(
-        baseContext = LocalContext.current,
+    val localizedContext = rememberLocalizedActivityContext(
+        activity = activity,
         language = preferences.language
     )
     val layoutDirection = if (preferences.language == AppLanguage.PERSIAN) {
@@ -105,15 +145,25 @@ private fun SysoraRoot(container: AppContainer) {
     CompositionLocalProvider(
         LocalContext provides localizedContext,
         LocalConfiguration provides localizedContext.resources.configuration,
-        LocalLayoutDirection provides layoutDirection
+        LocalLayoutDirection provides layoutDirection,
+        LocalActivityResultRegistryOwner provides activity,
+        LocalLifecycleOwner provides activity,
+        LocalOnBackPressedDispatcherOwner provides activity
     ) {
         SysoraTheme(themeMode = preferences.themeMode) {
             Box(modifier = Modifier.fillMaxSize()) {
-                SysoraMainScaffold(
-                    container = container,
-                    preferences = preferences,
-                    settingsViewModel = settingsViewModel
-                )
+                if (!preferences.hasCompletedOnboarding) {
+                    OnboardingScreen(
+                        onComplete = { settingsViewModel.setHasCompletedOnboarding(true) }
+                    )
+                } else {
+                    SysoraMainScaffold(
+                        activity = activity,
+                        container = container,
+                        preferences = preferences,
+                        settingsViewModel = settingsViewModel
+                    )
+                }
 
                 if (showSplashOverlay) {
                     SysoraSplashOverlay(
@@ -125,15 +175,36 @@ private fun SysoraRoot(container: AppContainer) {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SysoraMainScaffold(
+    activity: ComponentActivity,
     container: AppContainer,
     preferences: UserPreferences,
     settingsViewModel: SettingsViewModel
 ) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = backStackEntry?.destination?.route ?: SysoraNavDestination.DASHBOARD.route
+    val currentRoute = backStackEntry?.destination?.route ?: SysoraRoutes.HUB
+
+    val hubViewModel: HubViewModel = viewModel(
+        factory = HubViewModel.factory(
+            batteryRepository = container.batteryRepository,
+            optimizerRepository = container.optimizerRepository,
+            historyRepository = container.historyRepository,
+            settingsRepository = container.settingsRepository
+        )
+    )
+    val hubUiState by hubViewModel.uiState.collectAsStateWithLifecycle()
+
+    val optimizerViewModel: OptimizerViewModel = viewModel(
+        factory = OptimizerViewModel.factory(
+            optimizerRepository = container.optimizerRepository,
+            batteryRepository = container.batteryRepository,
+            settingsRepository = container.settingsRepository
+        )
+    )
+    val optimizerUiState by optimizerViewModel.uiState.collectAsStateWithLifecycle()
 
     val dashboardViewModel: DashboardViewModel = viewModel(
         factory = DashboardViewModel.factory(
@@ -159,8 +230,8 @@ private fun SysoraMainScaffold(
     )
     val analyticsUiState by analyticsViewModel.uiState.collectAsStateWithLifecycle()
 
-    val navigateTo: (SysoraNavDestination) -> Unit = { destination ->
-        navController.navigate(destination.route) {
+    val navigateTopLevel: (String) -> Unit = { route ->
+        navController.navigate(route) {
             popUpTo(navController.graph.findStartDestination().id) {
                 saveState = true
             }
@@ -169,55 +240,118 @@ private fun SysoraMainScaffold(
         }
     }
 
+    val navigateSubScreen: (String) -> Unit = { route ->
+        navController.navigate(route) {
+            launchSingleTop = true
+        }
+    }
+
+    val isTopLevel = currentRoute in setOf(
+        SysoraRoutes.HUB,
+        SysoraRoutes.OPTIMIZE,
+        SysoraRoutes.SETTINGS
+    )
+
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
-        bottomBar = {
-            NavigationBar(
-                containerColor = MaterialTheme.colorScheme.surface,
-                tonalElevation = 2.dp
-            ) {
-                SysoraNavDestination.entries.forEach { destination ->
-                    val selected = currentRoute == destination.route
-                    NavigationBarItem(
-                        selected = selected,
-                        onClick = { navigateTo(destination) },
-                        icon = {
-                            Icon(
-                                imageVector = destination.icon,
-                                contentDescription = stringResource(destination.labelRes)
-                            )
-                        },
-                        label = {
-                            Text(
-                                text = stringResource(destination.labelRes),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = MaterialTheme.colorScheme.primary,
-                            selectedTextColor = MaterialTheme.colorScheme.primary,
-                            indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+        topBar = {
+            if (!isTopLevel) {
+                val titleRes = when (currentRoute) {
+                    SysoraRoutes.TELEMETRY -> R.string.hub_mod_telemetry
+                    SysoraRoutes.ANALYTICS -> R.string.analytics_title
+                    SysoraRoutes.HISTORY -> R.string.history_title
+                    SysoraRoutes.ONBOARDING -> R.string.settings_permissions_wizard
+                    else -> R.string.app_name
+                }
+                TopAppBar(
+                    title = {
+                        Text(
+                            text = stringResource(titleRes),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = { navController.popBackStack() }) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                                contentDescription = stringResource(R.string.action_back)
+                            )
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surface
                     )
+                )
+            }
+        },
+        bottomBar = {
+            if (isTopLevel) {
+                NavigationBar(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    tonalElevation = 2.dp
+                ) {
+                    SysoraTopLevelDestination.entries.forEach { destination ->
+                        val selected = currentRoute == destination.route
+                        NavigationBarItem(
+                            selected = selected,
+                            onClick = { navigateTopLevel(destination.route) },
+                            icon = {
+                                Icon(
+                                    imageVector = destination.icon,
+                                    contentDescription = stringResource(destination.labelRes)
+                                )
+                            },
+                            label = {
+                                Text(
+                                    text = stringResource(destination.labelRes),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = MaterialTheme.colorScheme.primary,
+                                selectedTextColor = MaterialTheme.colorScheme.primary,
+                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        )
+                    }
                 }
             }
         }
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = SysoraNavDestination.DASHBOARD.route,
+            startDestination = SysoraRoutes.HUB,
             modifier = Modifier.padding(innerPadding)
         ) {
-            composable(SysoraNavDestination.DASHBOARD.route) {
-                DashboardScreen(
-                    uiState = dashboardUiState,
-                    onOpenSettings = { navigateTo(SysoraNavDestination.SETTINGS) }
+            composable(SysoraRoutes.HUB) {
+                HubScreen(
+                    uiState = hubUiState,
+                    onRefreshScan = hubViewModel::refreshOptimizationScan,
+                    onOpenOptimize = { navigateTopLevel(SysoraRoutes.OPTIMIZE) },
+                    onOpenTelemetry = { navigateSubScreen(SysoraRoutes.TELEMETRY) },
+                    onOpenAnalytics = { navigateSubScreen(SysoraRoutes.ANALYTICS) },
+                    onOpenHistory = { navigateSubScreen(SysoraRoutes.HISTORY) },
+                    onOpenSettings = { navigateTopLevel(SysoraRoutes.SETTINGS) }
                 )
             }
-            composable(SysoraNavDestination.HISTORY.route) {
+            composable(SysoraRoutes.OPTIMIZE) {
+                OptimizerScreen(
+                    uiState = optimizerUiState,
+                    onRefreshScan = optimizerViewModel::refreshScan,
+                    onOptimizeNow = optimizerViewModel::optimizeNow
+                )
+            }
+            composable(SysoraRoutes.TELEMETRY) {
+                DashboardScreen(
+                    uiState = dashboardUiState,
+                    onOpenSettings = { navigateTopLevel(SysoraRoutes.SETTINGS) }
+                )
+            }
+            composable(SysoraRoutes.HISTORY) {
                 HistoryScreen(
                     uiState = historyUiState,
                     onSelectFilter = historyViewModel::setFilter,
@@ -225,16 +359,15 @@ private fun SysoraMainScaffold(
                     onClearHistory = historyViewModel::clearHistory
                 )
             }
-            composable(SysoraNavDestination.ANALYTICS.route) {
+            composable(SysoraRoutes.ANALYTICS) {
                 AnalyticsScreen(
                     uiState = analyticsUiState,
-                    onOpenSettings = { navigateTo(SysoraNavDestination.SETTINGS) },
+                    onOpenSettings = { navigateTopLevel(SysoraRoutes.SETTINGS) },
                     onLoadSampleHistory = analyticsViewModel::loadSampleHistory,
                     onEnable80Alarm = analyticsViewModel::enableChargeLimit80Alarm
                 )
             }
-            composable(SysoraNavDestination.SETTINGS.route) {
-                val activityContext = LocalContext.current
+            composable(SysoraRoutes.SETTINGS) {
                 SettingsScreen(
                     preferences = preferences,
                     onToggleMockMode = settingsViewModel::setMockModeEnabled,
@@ -250,10 +383,16 @@ private fun SysoraMainScaffold(
                     onSelectTemperatureUnit = settingsViewModel::setTemperatureUnit,
                     onExportReport = {
                         settingsViewModel.exportReport { shareIntent ->
-                            activityContext.startActivity(shareIntent)
+                            runCatching { activity.startActivity(shareIntent) }
                         }
                     },
-                    onResetHistory = settingsViewModel::resetAllHistory
+                    onResetHistory = settingsViewModel::resetAllHistory,
+                    onOpenPermissionsWizard = { navigateSubScreen(SysoraRoutes.ONBOARDING) }
+                )
+            }
+            composable(SysoraRoutes.ONBOARDING) {
+                OnboardingScreen(
+                    onComplete = { navController.popBackStack() }
                 )
             }
         }
@@ -261,14 +400,15 @@ private fun SysoraMainScaffold(
 }
 
 @Composable
-private fun rememberLocalizedContext(
-    baseContext: Context,
+private fun rememberLocalizedActivityContext(
+    activity: ComponentActivity,
     language: AppLanguage
-): Context = remember(baseContext, language) {
+): Context = remember(activity, language) {
     val locale = Locale(language.tag)
-    val config = Configuration(baseContext.resources.configuration).apply {
+    val config = Configuration(activity.resources.configuration).apply {
         setLocale(locale)
         setLayoutDirection(locale)
     }
-    baseContext.createConfigurationContext(config)
+    val localizedConfigContext = activity.createConfigurationContext(config)
+    LocalizedActivityContextWrapper(activity, localizedConfigContext.resources)
 }

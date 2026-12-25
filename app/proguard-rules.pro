@@ -20,14 +20,17 @@
 -dontwarn sun.misc.Unsafe
 
 # =========================
-# Jetpack Compose & Navigation
+# Jetpack Compose & ViewModels
 # =========================
 -keepclassmembers class * extends androidx.lifecycle.ViewModel {
     <init>(...);
 }
 -keepclassmembers enum com.sysora.battery.data.model.** { *; }
 -keepclassmembers enum com.sysora.battery.analytics.** { *; }
+-keepclassmembers enum com.sysora.battery.optimizer.** { *; }
 -keepclassmembers enum com.sysora.battery.ui.navigation.** { *; }
+-keepclassmembers enum com.sysora.battery.ui.history.** { *; }
+-keep class com.sysora.battery.ui.navigation.SysoraRoutes { *; }
 
 # =========================
 # WorkManager & DataStore

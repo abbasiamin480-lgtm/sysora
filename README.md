@@ -52,7 +52,7 @@ Every push to `main` or version tag (`v*`) automatically builds and uploads the 
 
 1. Open the Actions tab: **[https://github.com/abbasiamin480-lgtm/sysora/actions](https://github.com/abbasiamin480-lgtm/sysora/actions)**
 2. Click the latest **`Build Sysora Android APK`** workflow run with a green checkmark.
-3. Scroll down to **Artifacts** and download **`Sysora-APK`** (contains `Sysora-v1.0.0-debug.apk`, and signed `Sysora-v*-release.apk` on tagged releases when signing secrets are configured).
+3. Scroll down to **Artifacts** and download **`Sysora-APK`** (contains `Sysora-v2.0.0-release.apk` — R8-optimized and ready to install).
 4. Extract the `.zip` and install the `.apk` on your Android device (Android 8.0 / API 26+).
 
 ### Optional Signed Release Builds (`v*` Tags)

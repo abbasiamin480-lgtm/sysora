@@ -1,5 +1,7 @@
 package com.sysora.battery.data.model
 
+import androidx.compose.runtime.Immutable
+
 enum class BatteryChargeStatus {
     CHARGING,
     DISCHARGING,
@@ -41,6 +43,7 @@ enum class MockScenario {
     THERMAL_STRESS
 }
 
+@Immutable
 data class BatteryTelemetry(
     val levelPercent: Int = 0,
     val status: BatteryChargeStatus = BatteryChargeStatus.UNKNOWN,

@@ -1,5 +1,7 @@
 package com.sysora.battery.data.model
 
+import androidx.compose.runtime.Immutable
+
 enum class AppThemeMode {
     SYSTEM,
     DARK,
@@ -16,6 +18,7 @@ enum class TemperatureUnit {
     FAHRENHEIT
 }
 
+@Immutable
 data class UserPreferences(
     val isMockModeEnabled: Boolean = false,
     val mockScenario: MockScenario = MockScenario.FAST_CHARGE,
@@ -29,7 +32,8 @@ data class UserPreferences(
     val chargeLimitAlertEnabled: Boolean = false,
     val chargeLimitPercent: Int = DEFAULT_CHARGE_LIMIT_PERCENT,
     val highTempAlertEnabled: Boolean = true,
-    val highTempThresholdCelsius: Double = DEFAULT_HIGH_TEMP_THRESHOLD_C
+    val highTempThresholdCelsius: Double = DEFAULT_HIGH_TEMP_THRESHOLD_C,
+    val hasCompletedOnboarding: Boolean = false
 ) {
     val effectiveDesignCapacityMah: Int
         get() = designCapacityMah ?: detectedDesignCapacityMah ?: DEFAULT_DESIGN_CAPACITY_MAH
